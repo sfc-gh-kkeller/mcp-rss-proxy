@@ -1,0 +1,23 @@
+# Copy to config.toml (gitignored) and adjust.
+
+# Snowflake account URL. Use hyphens, not underscores, in the hostname.
+account_url = "https://<org>-<account>.snowflakecomputing.com"
+
+# Role pinned into every exchanged token (scope=session:role:<role>, no secondary roles).
+role = "MCP_RSS_TEST_ROLE"
+
+# Restricted Session Scope bound to every exchanged token. One of:
+#   - a predefined scope, e.g. "SNOWFLAKE$DATA_READ_WITH_AI"
+#   - a fully qualified RSS object, e.g. "MCP_RSS_TEST.S.MCP_NO_PROCS"
+#   - multi-line inline RSS YAML
+rss = "MCP_RSS_TEST.S.MCP_NO_PROCS"
+
+# Audit label recorded on the session (ACCESS_HISTORY agents_info). Not an access control.
+act_sub = "mcp-rss-proxy"
+
+# MCP servers the proxy forwards to, as "DB.SCHEMA.NAME". Empty = any.
+allowed_servers = ["MCP_RSS_TEST.S.TEST_MCP"]
+
+# Optional
+# refresh_margin_s = 300
+# upstream_timeout_s = 900.0

@@ -1,0 +1,14 @@
+[workspace]
+name = "mcp-sprocs"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+fastapi = ">=0.115"
+uvicorn = ">=0.30"
+httpx = ">=0.27"
+
+[tasks]
+proxy = "python -m uvicorn mcp_rss_proxy.app:app --host 127.0.0.1 --port 8787"
+test-e2e = "python tests/e2e.py"

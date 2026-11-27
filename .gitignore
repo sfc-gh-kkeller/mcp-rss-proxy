@@ -1,0 +1,4 @@
+.secrets/
+.pixi/
+__pycache__/
+config.toml
